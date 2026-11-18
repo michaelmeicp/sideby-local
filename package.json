@@ -1,0 +1,15 @@
+{
+  "name": "sideby-city-club",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sideby 同城搭子：以公開場所為集合點的小型興趣活動",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "dev": "node server.mjs"
+  }
+}

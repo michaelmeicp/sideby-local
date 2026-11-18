@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 374" fill="none">
+<defs>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".17"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#412693" stroke-opacity=".25"/></pattern>
+</defs>
+<path fill="url(#dots)" d="M0 0h520v374H0z"/>
+<g transform="rotate(-12 258 179)">
+<rect x="74" y="55" width="364" height="259" rx="26" fill="#3d2595"/>
+<rect x="66" y="43" width="364" height="259" rx="26" fill="#faf7ec" stroke="#2c185a" stroke-width="2"/>
+<path d="M67 88h362M106 43v259m70-259v259m70-259v259m70-259v259m70-259v259M67 142h362M67 196h362M67 250h362" stroke="#ddd3ed" stroke-width="1.5"/>
+<path d="M74 226c50 4 94-3 109-24 22-30 9-53 45-77 44-28 107 20 158-26 16-15 28-34 37-44" stroke="#c9b3f8" stroke-width="26"/>
+<path d="M78 242c55 3 99-4 118-32 22-31 11-54 40-70 37-22 103 17 161-29" stroke="#fff" stroke-width="2" stroke-dasharray="2 6"/>
+<path d="M106 161c36-42 82-51 134-38s80 54 151 40" stroke="#5135b4" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+<path d="M114 165c8-6 19 3 17 12-2 10-15 17-27 23-12-6-25-13-27-23-2-9 9-18 17-12l10 7 10-7Z" fill="#e98a74" stroke="#2c185a" stroke-width="2"/>
+<path d="M382 156a26 26 0 1 1 52 0c0 22-26 41-26 41s-26-19-26-41Z" fill="#d9f584" stroke="#2c185a" stroke-width="2"/>
+<circle cx="408" cy="156" r="9" fill="#2c185a"/>
+<path d="M285 224h52m-42 10h42m-84-147h39m-39 8h25" stroke="#7d68af" stroke-width="2" stroke-linecap="round"/>
+<path d="M110 76h30m-30 8h18m237 156h28m-14-14v28" stroke="#b29ccf" stroke-width="2" stroke-linecap="round"/>
+<rect x="127" y="239" width="32" height="26" rx="4" fill="url(#hatch)"/>
+<path d="m305 56 9 11 15-4-7 13 9 12-15-2-8 13-3-14-15-3 13-7Z" fill="#f5cf76" stroke="#2c185a" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(8 296 259)">
+<rect x="239" y="229" width="180" height="73" rx="10" fill="#392182"/>
+<rect x="234" y="221" width="180" height="73" rx="10" fill="#dcf68a" stroke="#2c185a" stroke-width="2"/>
+<path d="M371 223v69" stroke="#2c185a" stroke-dasharray="4 4"/>
+<circle cx="392" cy="257" r="11" stroke="#2c185a" stroke-width="2"/>
+<path d="m388 257 3 4 6-7" stroke="#2c185a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text fill="#291950" x="252" y="250" font-size="13" font-family="system-ui,sans-serif" font-weight="800" letter-spacing="2">MEET IRL</text>
+<text fill="#291950" x="252" y="272" font-size="10" font-family="system-ui,sans-serif" font-weight="600" letter-spacing="2">GOOD COMPANY</text>
+</g>
+<path d="M462 77h24m-12-12v24M57 285h18m-9-9v18m81-269h12m-6-6v12" stroke="#ede1ff" stroke-width="2" stroke-linecap="round"/>
+</svg>

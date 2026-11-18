@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f3">
+<meta name="description" content="Sideby 同城搭子：探索台北的小型興趣活動。">
+<title>Sideby 同城搭子｜在台北找個伴</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="top"><div class="wrap top-inner">
+<button class="brand" id="home" aria-label="Sideby 同城搭子，回探索">
+<img src="./mark.svg" alt="" width="34" height="34"><span>sideby<span class="brand-period">.</span></span><span class="brand-zh">同城搭子</span>
+</button>
+<nav aria-label="主選單"><button class="nav-btn" data-view="discover" aria-current="page">探索</button><button class="nav-btn" data-view="mine">我的活動</button></nav>
+<button class="button primary create-top" id="create" disabled><span aria-hidden="true">＋</span> 發起活動</button>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<div id="preview-banner" class="notice" hidden>靜態預覽：可瀏覽及篩選示例活動。發起、編輯及報名需啟動伺服器。</div>
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> TAIPEI <span class="eyebrow-divider"></span> 台北生活圈</p>
+  <h1 id="hero-title">想出門？<br>找個搭子<span>.</span></h1>
+  <p class="hero-description">散步、看展、打球，或玩一局桌遊。<br class="mobile-hide">找一場有興趣的小聚，一起把日常過得有趣一點。</p>
+  <button class="hero-link" id="browse">探索附近活動 <span aria-hidden="true">↓</span></button></div>
+  <div class="hero-art" aria-hidden="true"><img src="./meet-in-the-city.svg" alt="" width="520" height="374"></div>
+</section>
+<section id="discover" aria-labelledby="discover-title">
+  <div class="section-heading"><div><p class="overline"><span class="dot"></span> THE CITY IS YOURS</p><h2 id="discover-title" tabindex="-1">探索活動</h2></div><p id="result-count" class="result-count"></p></div>
+  <form id="filters" aria-label="篩選活動" role="search">
+    <div class="filter-row">
+      <label class="search"><span>搜尋活動</span><input type="search" id="query" placeholder="活動名稱、地點或關鍵字" autocomplete="off"></label>
+      <label><span>地區</span><select id="area"><option value="">所有地區</option><option>大安區</option><option>中山區</option><option>信義區</option></select></label>
+      <label><span>類型</span><select id="category"><option value="">所有類型</option><option>散步</option><option>藝文</option><option>運動</option><option>桌遊</option></select></label>
+      <label><span>日期</span><select id="day"><option value="">任何日期</option><option value="today">今天</option><option value="week">未來 7 天</option><option value="weekend">最近週末</option></select></label>
+      <label class="check"><input id="available" type="checkbox"><span>只看有空位</span></label>
+    </div>
+  </form>
+  <div class="grid" id="discover-grid"></div>
+</section>
+<section id="mine" aria-labelledby="mine-title" hidden>
+  <div class="section-heading"><div><p class="overline"><span class="dot"></span> YOUR SIDE OF TOWN</p><h2 id="mine-title" tabindex="-1">我的活動</h2></div><p id="identity" class="result-count"></p></div>
+  <div class="mine-tabs" aria-label="活動類別"><button class="button" data-mine="host" aria-pressed="true">我發起的</button><button class="button" data-mine="join" aria-pressed="false">我報名的</button></div>
+  <div class="grid" id="mine-grid"></div>
+</section>
+<div id="announce" class="sr-only" role="status"></div>
+<div id="toast" class="toast" hidden></div>
+</main>
+<footer><div class="wrap foot"><div class="foot-brand"><img src="./mark.svg" alt="" width="24" height="24"> sideby<span class="brand-period">.</span></div><p>僅供 18 歲以上使用。首次見面請選公共場所，勿填私人地址或聯絡資料。</p><span>同城搭子 · 台北</span></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<div class="dialog-inner">
+<button class="icon-button dialog-close" id="close" type="button" aria-label="關閉視窗">×</button>
+<div id="dialog-content"></div>
+</div>
+</dialog>
+</body>
+</html>

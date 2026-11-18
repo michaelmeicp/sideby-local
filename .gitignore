@@ -1,0 +1,10 @@
+data/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+.env*
+node_modules/
+.DS_Store
+
+.data/
