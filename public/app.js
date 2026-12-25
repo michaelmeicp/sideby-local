@@ -101,6 +101,7 @@ function cards(events) {
       <svg class="card-art" aria-hidden="true" viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="2.5">${arts[e.category]||""}</svg></div>
       <div class="card-body"><time datetime="${esc(e.start)}">${displayDate(e.start)}</time>
       <h3>${esc(e.title)}</h3><p class="card-place">${esc(e.area)} · ${esc(e.place)}</p>
+      <div class="capacity-row"><progress class="capacity-gauge" max="${e.capacity}" value="${Math.min(e.count,e.capacity)}" aria-label="已使用名額"></progress><span>${e.count} / ${e.capacity} 人</span></div>
       <div class="card-foot"><span class="chip ${inactive?"inactive":""}">${label}</span><button class="button view-event" data-event="${esc(e.id)}" aria-label="查看活動：${esc(e.title)}">查看活動 <span aria-hidden="true">↗</span></button></div></div>
     </article>`;
   }).join("");
@@ -118,15 +119,17 @@ function render() {
   $$("[data-mine]").forEach(b=> b.setAttribute("aria-pressed",String(b.dataset.mine===app.mine)));
   $("#identity").textContent=app.me ? `此瀏覽器身分：${app.me.name}` : "";
   const grid = $(discover ? "#discover-grid" : "#mine-grid");
+  $$("[data-category-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.categoryFilter===$("#category").value)));
+  $("#clear-filters").hidden=!($("#query").value||$("#area").value||$("#category").value||$("#day").value||$("#available").checked);
   if (app.phase!=="ready") {
-    $("#result-count").textContent="";
+    $("#result-count").textContent="";$("#visible-events").textContent="—";$("#available-events").textContent="—";
     grid.innerHTML=app.phase==="loading" ? empty("正在載入活動…") : empty("活動暫時無法載入",esc(app.error),"retry","再試一次");
     $("#announce").textContent=app.phase==="loading" ? "正在載入活動" : `活動無法載入。${app.error}`;
     return;
   }
   const events = discover ? filtered() : app.events.filter(e=>app.mine==="host"?own(e):e.joined).sort(byStart);
   $("#result-count").textContent=`${events.length} 場活動 · 台北時間`;
-  if (discover) $("#announce").textContent=`找到 ${events.length} 場活動`;
+  if (discover) {$("#announce").textContent=`找到 ${events.length} 場活動`;$("#visible-events").textContent=events.length;$("#available-events").textContent=events.filter(e=>seats(e)>0).length;}
   if (events.length) grid.innerHTML=cards(events);
   else if (discover) grid.innerHTML=empty("沒有符合的活動","試試不同的地區、類型，或清除目前的篩選條件。","reset","清除篩選");
   else if (app.preview) grid.innerHTML=empty("靜態預覽沒有個人活動","啟動 Sideby 伺服器後，才可用此瀏覽器身分發起或報名活動。","discover","回探索");
@@ -275,7 +278,8 @@ document.addEventListener("click", e=>{
   const b=e.target.closest("button");
   if (!b || b.disabled) return;
   const d=b.dataset;
-  if (d.view) changeView(d.view);
+  if (b.hasAttribute("data-category-filter")) {$("#category").value=d.categoryFilter;render();}
+  else if (d.view) changeView(d.view);
   else if (d.mine) {app.mine=d.mine;render();}
   else if (d.event) show("details",d.event);
   else if (d.dialog==="close") dialog.close();

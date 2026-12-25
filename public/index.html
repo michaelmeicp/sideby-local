@@ -23,13 +23,14 @@
 <div id="preview-banner" class="notice" hidden>靜態預覽：可瀏覽及篩選示例活動。發起、編輯及報名需啟動伺服器。</div>
 <section id="hero" class="hero" aria-labelledby="hero-title">
   <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> TAIPEI <span class="eyebrow-divider"></span> 台北生活圈</p>
-  <h1 id="hero-title">想出門？<br>找個搭子<span>.</span></h1>
-  <p class="hero-description">散步、看展、打球，或玩一局桌遊。<br class="mobile-hide">找一場有興趣的小聚，一起把日常過得有趣一點。</p>
+  <h1 id="hero-title">找個搭子<span>.</span><br><small>一起出門</small></h1>
+  <p class="hero-description">散步、看展、打球，或玩一局桌遊。<br class="mobile-hide">找一場公開場所的小聚，一起把日常過得有趣一點。</p>
   <button class="hero-link" id="browse">探索附近活動 <span aria-hidden="true">↓</span></button></div>
   <div class="hero-art" aria-hidden="true"><img src="./meet-in-the-city.svg" alt="" width="520" height="374"></div>
 </section>
 <section id="discover" aria-labelledby="discover-title">
   <div class="section-heading"><div><p class="overline"><span class="dot"></span> THE CITY IS YOURS</p><h2 id="discover-title" tabindex="-1">探索活動</h2></div><p id="result-count" class="result-count"></p></div>
+  <div class="discover-tools"><div class="category-shortcuts" aria-label="快速篩選活動類型"><button type="button" data-category-filter="" aria-pressed="true">全部</button><button type="button" data-category-filter="散步" aria-pressed="false">散步</button><button type="button" data-category-filter="藝文" aria-pressed="false">藝文</button><button type="button" data-category-filter="運動" aria-pressed="false">運動</button><button type="button" data-category-filter="桌遊" aria-pressed="false">桌遊</button></div><button type="button" class="button" id="clear-filters" data-page-action="reset" hidden>清除篩選</button></div>
   <form id="filters" aria-label="篩選活動" role="search">
     <div class="filter-row">
       <label class="search"><span>搜尋活動</span><input type="search" id="query" placeholder="活動名稱、地點或關鍵字" autocomplete="off"></label>
@@ -39,7 +40,7 @@
       <label class="check"><input id="available" type="checkbox"><span>只看有空位</span></label>
     </div>
   </form>
-  <div class="grid" id="discover-grid"></div>
+  <div class="discover-summary" aria-label="符合條件的活動摘要"><div><strong id="visible-events">0</strong><span>符合條件</span></div><div><strong id="available-events">0</strong><span>仍有名額</span></div><p>示範活動有清楚標記；實際報名以前請核對公開集合地點。</p></div><div class="grid" id="discover-grid"></div>
 </section>
 <section id="mine" aria-labelledby="mine-title" hidden>
   <div class="section-heading"><div><p class="overline"><span class="dot"></span> YOUR SIDE OF TOWN</p><h2 id="mine-title" tabindex="-1">我的活動</h2></div><p id="identity" class="result-count"></p></div>
